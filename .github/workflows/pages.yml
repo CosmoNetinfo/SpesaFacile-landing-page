@@ -62,7 +62,7 @@ jobs:
           cp index.html robots.txt sitemap.xml .nojekyll LICENSE _site/
           cp -R assets _site/assets
           cp -R condividi _site/condividi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - name: Deploy

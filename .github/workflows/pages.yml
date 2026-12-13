@@ -39,13 +39,10 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Record APK download statistics"
           git push origin HEAD:main
-  deploy:
+  build:
     needs: record-downloads
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,6 +62,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Deploy in un job separato dall'upload: deploy-pages cerca
+      # l'artefatto appena caricato e, nello stesso job, a volte
+      # non lo vede ancora (actions/deploy-pages#451).
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

@@ -22,6 +22,10 @@ async function latestRelease() {
     if (/^v?\d+(\.\d+){1,3}$/.test(release.tag_name)) {
       document.getElementById('release-label').textContent = `Ultima release disponibile: ${release.tag_name}`;
     }
+    const apks = Array.isArray(release.assets) ? release.assets.filter(asset =>
+      typeof asset.name === 'string' && asset.name.toLowerCase().endsWith('.apk') &&
+      typeof asset.browser_download_url === 'string') : [];
+    if (apks.length === 1) document.getElementById('download-apk').href = apks[0].browser_download_url;
   } catch { /* Il link alla release resta disponibile anche senza API. */ }
 }
 latestRelease();

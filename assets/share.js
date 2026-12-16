@@ -30,11 +30,25 @@ async function renderSharedList(){
   }
   if(request!==shareRequest)return;
   document.getElementById('list-name').textContent=list.name;
-  document.getElementById('list-count').textContent=list.items.length+' prodotti · quantità e spunte incluse';
-  for(const item of list.items){const row=document.createElement('li');row.textContent=(item.checked?'✓ ':'○ ')+item.name+' · '+String(item.quantity).replace('.',',')+' '+item.unit;document.getElementById('list-items').append(row);}
+  document.getElementById('list-count').textContent=list.items.length+' prodotti'+(list.store?' · Supermercato: '+list.store:'')+' · spunta qui, anche senza app';
+  const storageKey='spesafacile-share-'+token.slice(0,32);
+  let saved=[];try{saved=JSON.parse(localStorage.getItem(storageKey)||'[]');}catch(e){saved=[];}
+  const progress=document.createElement('p');progress.id='share-progress';progress.setAttribute('aria-live','polite');
+  const updateProgress=()=>{const done=[...document.querySelectorAll('#list-items input:checked')].length;progress.textContent=done+' di '+list.items.length+' nel carrello · spunte salvate solo su questo telefono';};
+  list.items.forEach((item,index)=>{
+   const row=document.createElement('li');
+   const label=document.createElement('label');label.style.cssText='display:flex;gap:14px;align-items:center;min-height:52px;cursor:pointer;font-size:19px';
+   const box=document.createElement('input');box.type='checkbox';box.style.cssText='width:30px;height:30px;flex:0 0 auto';
+   box.checked=saved.includes(index)||item.checked===true;
+   const text=document.createElement('span');text.textContent=item.name+' · '+String(item.quantity).replace('.',',')+' '+item.unit;
+   const paint=()=>{text.style.textDecoration=box.checked?'line-through':'';text.style.opacity=box.checked?'.55':'1';};
+   box.addEventListener('change',()=>{paint();const values=[...document.querySelectorAll('#list-items input')].map((input,i)=>input.checked?i:-1).filter(i=>i>=0);try{localStorage.setItem(storageKey,JSON.stringify(values));}catch(e){}updateProgress();});
+   paint();label.append(box,text);row.append(label);document.getElementById('list-items').append(row);
+  });
+  document.getElementById('preview').append(progress);updateProgress();
   document.getElementById('preview').hidden=false;
   button.removeAttribute('aria-disabled');
-  status.textContent='Apri l’app per salvare questa lista sul tuo telefono.';
+  status.textContent='Puoi spuntarla subito qui nel browser, anche su iPhone. Se hai Android, puoi anche salvarla in SpesaFacile.';
  } catch(error) {
   if(request!==shareRequest)return;
   button.removeAttribute('href');button.setAttribute('aria-disabled','true');

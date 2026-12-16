@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "CosmoNetinfo/SpesaFacile",
   "date": "2026-12-16",
-  "observedAt": "2026-12-16T12:25:57.714Z",
-  "totalDownloads": 29,
+  "observedAt": "2026-12-16T17:22:11.810Z",
+  "totalDownloads": 37,
   "assets": [
     {
       "id": 448113524,
@@ -52,6 +52,18 @@
       "version": "v1.3.2",
       "name": "SpesaFacile-v1.3.2.apk",
       "downloads": 7
+    },
+    {
+      "id": 890406863,
+      "version": "v1.4.0",
+      "name": "SpesaFacile-v1.4.0.apk",
+      "downloads": 4
+    },
+    {
+      "id": 890475353,
+      "version": "v1.4.1",
+      "name": "SpesaFacile-v1.4.1.apk",
+      "downloads": 4
     }
   ]
 }
